@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASTCSO - Eastern Africa Statistical Training Centre Students Organization</title>
+    <meta name="description" content="Eastern Africa Statistical Training Centre Students Organization (EASTCSO) - Empowering students through leadership, unity, and excellence. View announcements, events, and services.">
+    <meta name="keywords" content="EASTCSO, EASTC, students organization, Tanzania, Dar es Salaam, statistical training">
+    <link rel="canonical" href="https://eastcso.ac.tz/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "EASTCSO",
+        "description": "Eastern Africa Statistical Training Centre Students Organization",
+        "url": "https://eastcso.ac.tz/",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Eastern Africa Statistical Training Centre",
+            "addressLocality": "Dar es Salaam",
+            "addressCountry": "TZ"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "info@eastcso.ac.tz",
+            "telephone": "+255221234567"
+        }
+    }
+    </script>
+</head>
+<body class="home-page">
+    <div class="main-wrapper">
+        <header>
+            <div class="container header-content">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="EASTCSO Logo">
+                    <h1>EASTCSO</h1>
+                </a>
+                <button class="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+<nav class="nav-menu">
+                      <a href="index.html" class="active">Home</a>
+                      <a href="about.html">About</a>
+                      <a href="leaders.html">Leaders</a>
+                      <a href="events.html">Events</a>
+                      <a href="announcements.html">Announcements</a>
+                      <a href="services.html">Services</a>
+                      <a href="gallery.html">Gallery</a>
+                      <a href="contact.html">Contact</a>
+                      <a href="login.html" class="btn btn-sm btn-accent" style="margin-left:5px;">Login</a>
+                  </nav>
+                <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <section class="hero">
+                    <div class="hero-content">
+                        <span class="hero-badge">Eastern Africa Statistical Training Centre</span>
+                        <h2>Welcome to EASTCSO</h2>
+                        <p>The official students organization portal for Eastern Africa Statistical Training Centre. Empowering students through leadership, unity, and excellence.</p>
+                        <div class="hero-actions">
+                            <a href="about.html" class="btn">Learn More</a>
+                            <a href="events.html" class="btn btn-accent">View Events →</a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="content-wrapper">
+                    <div class="about-intro">
+                        <h2>Who We Are</h2>
+                        <p>The <strong>Eastern Africa Statistical Training Centre Students Organization (EASTCSO)</strong> is the official representative body of students at EASTC. We are dedicated to fostering academic excellence, leadership development, and holistic growth among our student community.</p>
+                        <p>Through various programs, events, and services, we strive to create an inclusive environment where every student can thrive academically, socially, and professionally.</p>
+                        <a href="about.html" class="btn btn-accent">Our Story →</a>
+                    </div>
+
+                    <h2 class="section-title">Student Services</h2>
+                    <div class="services-grid">
+                        <a href="services.html#academic" class="service-card">
+                            <span class="service-icon">📚</span>
+                            <h3>Academic Support</h3>
+                            <p>Tutoring, study groups, and academic resources for student success.</p>
+                        </a>
+                        <a href="services.html#counseling" class="service-card">
+                            <span class="service-icon">💬</span>
+                            <h3>Counseling</h3>
+                            <p>Professional guidance for personal and academic challenges.</p>
+                        </a>
+                        <a href="services.html#sports" class="service-card">
+                            <span class="service-icon">⚽</span>
+                            <h3>Sports &amp; Recreation</h3>
+                            <p>Join sports clubs and recreational activities.</p>
+                        </a>
+                        <a href="services.html#career" class="service-card">
+                            <span class="service-icon">💼</span>
+                            <h3>Career Guidance</h3>
+                            <p>Workshops, mentorship, and career preparation programs.</p>
+                        </a>
+                    </div>
+
+                    <div class="home-stats-grid" id="statsContainer"></div>
+
+                    <h2 class="section-title">Latest Announcements</h2>
+                    <div class="card-grid" id="homeAnnouncements">
+                        <div class="skeleton-card">Loading announcements...</div>
+                    </div>
+                    <div class="text-center mb-30">
+                        <a href="announcements.html" class="btn">View All Announcements</a>
+                    </div>
+
+                    <h2 class="section-title">Upcoming Events</h2>
+                    <div class="card-grid" id="homeEvents">
+                        <div class="skeleton-card">Loading events...</div>
+                    </div>
+                    <div class="text-center mb-30">
+                        <a href="events.html" class="btn">View All Events</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>EASTCSO</h3>
+                    <p>The official students organization of EASTC, committed to excellence and student welfare.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="leaders.html">Leadership</a></p>
+                    <p><a href="events.html">Events</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p>📍 Eastern Africa Statistical Training Centre, Dar es Salaam, Tanzania</p>
+                    <p>📧 info@eastcso.ac.tz</p>
+                    <p>📞 +255 22 123 4567</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                    </div>
+                    <div class="newsletter-form mt-20">
+                        <input type="email" placeholder="Subscribe to newsletter">
+                        <button onclick="subscribeNewsletter(this)">Go</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EASTCSO | Eastern Africa Statistical Training Centre Students Organization</p>
+            </div>
+        </footer>
+    </div>
+
+    <button id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="js/script.js"></script>
+<script>
+function loadHomeData() {
+         loadAnnouncements('homeAnnouncements', 3);
+         loadEvents('homeEvents', 3, 'upcoming');
+         loadStats();
+     }
+
+     function loadStats() {
+         const stats = [
+             { number: 2500, label: 'Students', suffix: '+' },
+             { number: 30, label: 'Clubs', suffix: '+' },
+             { number: 120, label: 'Events', suffix: '+' },
+             { number: 15, label: 'Leaders', suffix: '+' }
+         ];
+         
+         const container = document.getElementById('statsContainer');
+         let html = '';
+         stats.forEach(stat => {
+             html += `<div class="stat-card">
+                 <span class="stat-number" data-count="${stat.number}">0<span class="stat-suffix">${stat.suffix}</span></span>
+                 <span class="stat-label">${stat.label}</span>
+             </div>`;
+         });
+         container.innerHTML = html;
+         
+         container.querySelectorAll('.stat-card').forEach(card => {
+             card.addEventListener('mouseenter', animateCounter);
+             card.addEventListener('touchstart', animateCounter);
+         });
+     }
+
+     function animateCounter(e) {
+         const card = e.currentTarget;
+         const counter = card.querySelector('.stat-number');
+         if (counter.classList.contains('animated')) return;
+         counter.classList.add('animated');
+         
+         const target = parseInt(counter.getAttribute('data-count'));
+         const duration = 2000;
+         const step = target / (duration / 16);
+         let current = 0;
+         
+         const timer = setInterval(() => {
+             current += step;
+             if (current >= target) {
+                 current = target;
+                 clearInterval(timer);
+             }
+             counter.childNodes[0].nodeValue = Math.floor(current);
+         }, 16);
+     }
+
+     function loadAnnouncements(containerId, limit = null) {
+         fetch(`php/crud.php?action=getAnnouncements${limit ? '&limit=' + limit : ''}`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                if (data.status === 'success' && data.data.length > 0) {
+                    let html = '';
+                    data.data.slice(0, limit || data.data.length).forEach(ann => {
+                        html += `<div class="card announcement-card">
+                            <div class="card-body">
+                                <h3>${escapeHtml(ann.title)}</h3>
+                                <p>${escapeHtml(ann.content.substring(0, 150))}${ann.content.length > 150 ? '...' : ''}</p>
+                                <small class="announcement-date">${new Date(ann.created_at).toLocaleDateString()}</small>
+                            </div>
+                        </div>`;
+                    });
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="color:var(--text-light);">No announcements available.</p>';
+                }
+            });
+    }
+
+    function loadEvents(containerId, limit = null, status = null) {
+        const url = `php/crud.php?action=getEvents${status ? '&status=' + status : ''}`;
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                if (data.status === 'success' && data.data.length > 0) {
+                    let html = '';
+                    const events = limit ? data.data.slice(0, limit) : data.data;
+                    events.forEach(event => {
+                        const date = new Date(event.event_date);
+                        html += `<div class="card">
+                            <div class="card-img">
+                                ${event.image ? `<img src="${event.image}" alt="${escapeHtml(event.title)}">` : ''}
+                                <div class="event-date-badge">
+                                    <span class="day">${date.getDate()}</span>
+                                    <span class="month">${date.toLocaleString('default', {month:'short'})}</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3>${escapeHtml(event.title)}</h3>
+                                <p>${escapeHtml((event.description || '').substring(0, 120))}...</p>
+                                <div class="card-meta">📍 ${escapeHtml(event.venue)}</div>
+                                <span class="event-status-badge ${event.status}">${event.status === 'upcoming' ? 'Upcoming' : 'Completed'}</span>
+                            </div>
+                        </div>`;
+                    });
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="color:var(--text-light);">No events available.</p>';
+                }
+            });
+    }
+
+    function subscribeNewsletter(btn) {
+        fetchCsrfToken().then(token => {
+            const input = btn.previousElementSibling;
+            const email = input.value.trim();
+            if (!email || !validateEmail(email)) {
+                showAlert('Please enter a valid email address', 'danger');
+                return;
+            }
+            const formData = new URLSearchParams({ email });
+            if (token) formData.append('csrf_token', token);
+            fetch('php/crud.php?action=subscribeNewsletter', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showAlert(data.message, 'success');
+                    input.value = '';
+                } else {
+                    showAlert(data.message, 'danger');
+                }
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadHomeData);
+    updateStudentNav();
+</script>
+</body>
+</html>

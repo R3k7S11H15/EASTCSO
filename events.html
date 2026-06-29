@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EASTCSO</title>
+    <meta name="description" content="Stay updated with EASTCSO events and activities at Eastern Africa Statistical Training Centre.">
+    <meta name="keywords" content="EASTCSO events, EASTC activities, student events Tanzania">
+    <link rel="canonical" href="https://eastcso.ac.tz/events.html">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body class="events-page">
+    <div class="main-wrapper">
+        <header>
+            <div class="container header-content">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="EASTCSO Logo">
+                    <h1>EASTCSO</h1>
+                </a>
+                <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<nav class="nav-menu">
+                      <a href="index.html">Home</a>
+                      <a href="about.html">About</a>
+                      <a href="leaders.html">Leaders</a>
+                      <a href="events.html" class="active">Events</a>
+                      <a href="announcements.html">Announcements</a>
+                      <a href="services.html">Services</a>
+                      <a href="gallery.html">Gallery</a>
+                      <a href="contact.html">Contact</a>
+                      <a href="login.html" class="btn btn-sm btn-accent" style="margin-left:5px;">Login</a>
+                  </nav>
+                <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <section class="hero events-hero">
+                    <div class="hero-content">
+                        <span class="hero-badge">Event Calendar</span>
+                        <h2>Stay Updated</h2>
+                        <p>Join our upcoming events and activities at Eastern Africa Statistical Training Centre</p>
+                    </div>
+                </section>
+
+                <div class="content-wrapper">
+                    <div class="page-header">
+                        <h1>Upcoming Events</h1>
+                        <div class="divider"></div>
+                        <p>Don't miss out on our exciting events</p>
+                    </div>
+
+                    <div class="events-toolbar">
+                        <div class="search-box">
+                            <input type="text" id="eventSearch" placeholder="Search events...">
+                            <button class="btn btn-accent" id="clearSearch" style="display:none;">Clear</button>
+                        </div>
+                        <div class="filter-tags">
+                            <span class="filter-tag active" data-filter="all">All Events</span>
+                            <span class="filter-tag" data-filter="upcoming">Upcoming</span>
+                            <span class="filter-tag" data-filter="past">Past</span>
+                        </div>
+                    </div>
+
+                    <div class="card-grid" id="eventsGrid">
+                        <p style="color:var(--text-light);">Loading events...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>EASTCSO</h3>
+                    <p>The official students organization of EASTC, committed to excellence and student welfare.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="leaders.html">Leadership</a></p>
+                    <p><a href="events.html">Events</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p>📍 Eastern Africa Statistical Training Centre, Dar es Salaam, Tanzania</p>
+                    <p>📧 info@eastcso.ac.tz</p>
+                    <p>📞 +255 22 123 4567</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                    </div>
+                    <div class="newsletter-form mt-20">
+                        <input type="email" placeholder="Subscribe to newsletter">
+                        <button onclick="subscribeNewsletter(this)">Go</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EASTCSO | Eastern Africa Statistical Training Centre Students Organization</p>
+            </div>
+        </footer>
+    </div>
+
+    <button id="backToTop" aria-label="Back to top">↑</button>
+
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('eventModal')">&times;</button>
+            <div class="modal-body" id="eventModalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStudentNav();
+
+            fetch('php/crud.php?action=getEvents')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        allEvents = data.data;
+                        loadEvents(allEvents);
+                    }
+                });
+
+            document.querySelectorAll('.filter-tag').forEach(tag => {
+                tag.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    const filter = tag.dataset.filter;
+                    const filtered = filter === 'all' ? allEvents : allEvents.filter(e => e.status === filter);
+                    loadEvents(filtered);
+                    document.getElementById('eventSearch').value = '';
+                    document.getElementById('clearSearch').style.display = 'none';
+                });
+            });
+
+            const searchInput = document.getElementById('eventSearch');
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                document.getElementById('clearSearch').style.display = searchTerm ? 'block' : 'none';
+                
+                const activeFilter = document.querySelector('.filter-tag.active').dataset.filter;
+                let filtered = activeFilter === 'all' ? allEvents : allEvents.filter(e => e.status === activeFilter);
+                
+                if (searchTerm) {
+                    filtered = filtered.filter(e => 
+                        e.title.toLowerCase().includes(searchTerm) ||
+                        (e.description && e.description.toLowerCase().includes(searchTerm)) ||
+                        e.venue.toLowerCase().includes(searchTerm)
+                    );
+                }
+                loadEvents(filtered);
+            });
+
+            document.getElementById('clearSearch').addEventListener('click', () => {
+                searchInput.value = '';
+                document.getElementById('clearSearch').style.display = 'none';
+                const activeFilter = document.querySelector('.filter-tag.active').dataset.filter;
+                const filtered = activeFilter === 'all' ? allEvents : allEvents.filter(e => e.status === activeFilter);
+                loadEvents(filtered);
+            });
+
+            document.addEventListener('click', (e) => {
+                const card = e.target.closest('.card');
+                if (card && card.id && card.id.startsWith('event-')) {
+                    const eventId = card.id.replace('event-', '');
+                    showEventModal(eventId);
+                }
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    e.target.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /php/
+Disallow: /admin/
+Disallow: /student/
+Disallow: /database/
+Disallow: /uploads/
+Disallow: /.htaccess
+
+# Sitemap location
+Sitemap: https://eastcso.ac.tz/sitemap.xml
+
+# Crawl delay for bots
+Crawl-delay: 10
